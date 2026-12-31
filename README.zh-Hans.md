@@ -1,46 +1,53 @@
-# NewFile 简体中文使用指南
+<p align="center"><img src="brand/final/app-icon-1024.png" width="80" height="80" alt=""></p>
 
-[英文说明](README.md) | [构建与签名](setup.md)
+<h1 align="center">NewFile</h1>
 
-NewFile 为 macOS 访达添加新建文件菜单和工具栏按钮。默认启用文本文件。你可以在设置中添加文件类型、调整菜单顺序和编辑模板。
+<p align="center">在当前访达文件夹里，右键就能新建文件。</p>
+<p align="center"><a href="README.md">English</a> · <strong>简体中文</strong></p>
+<p align="center"><a href="https://github.com/KamiyaShizumi/newfile/releases/latest/download/NewFile.dmg"><strong>下载 NewFile.dmg</strong></a> · <a href="https://github.com/KamiyaShizumi/newfile/releases/latest">版本说明</a> · <a href="https://github.com/KamiyaShizumi/newfile/releases/latest/download/NewFile.dmg.sha256">SHA-256 校验值</a></p>
 
-## 启用访达扩展
+在访达空白处点按右键，选 **新建文本文件**，文件就出现在当前文件夹。常写 Markdown 或 JSON 的话，也可以给它们各留一个菜单项，连同开头几行常用内容一起新建。
 
-NewFile 启动后常驻菜单栏。点击文件加号图标可打开 NewFile、设置或退出。关闭窗口后可从菜单栏重新打开。
+这是 [mariusgm/newfile](https://github.com/mariusgm/newfile) 的简体中文分支。主程序和访达扩展均提供中文界面，新挂载的本地硬盘也能使用右键菜单。App 名称仍是 **NewFile**；启动后常驻菜单栏，不占用程序坞（Dock）。
 
-先打开一次 NewFile，再打开系统设置，选择“通用”→“登录项与扩展”。
+## 安装到 Apple 芯片 Mac
 
-- macOS 27 中，在“扩展”下选择“按类别”，点击“文件提供程序”旁的 ⓘ，打开 NewFile。
-- macOS 26 及更早版本中，在“已添加的扩展”下打开 NewFile。
+**系统要求：macOS 13 或更高版本，仅支持 ARM64。** 下载的是可直接安装的 App，无需 Xcode、Homebrew 或安装脚本。
 
-## 新建文本和 Markdown 文件
+1. 打开 [NewFile.dmg](https://github.com/KamiyaShizumi/newfile/releases/latest/download/NewFile.dmg)，将 **NewFile** 拖入 **Applications（应用程序）**。
+2. 从「应用程序」打开 **NewFile**，点击引导窗口里的按钮进入系统设置，启用 **NewFile** 访达扩展。关了窗口也没关系：点菜单栏的 **文件加号** 图标，选 **打开 NewFile**。
+3. 在访达的本地文件夹空白处点按右键，选 **新建文本文件**。访达会选中刚建好的 `New Text File.txt`；若已存在同名文件，新文件会命名为 `New Text File 2.txt`。
 
-在访达文件夹的空白处点按右键，选择“新建文本文件”。访达会选中新文件。默认文件名为 `New Text File.txt`。若已有同名文件，新文件名为 `New Text File 2.txt`，之后依次编号。
+> **签名说明：** [0.2.7 菜单栏版](https://github.com/KamiyaShizumi/newfile/releases/tag/v0.2.7-zh-hans.1) 使用 Apple Development 证书签名，未经苹果公证。如果系统拦截首次打开，请先核对发布来源及 SHA-256；确认信任后，可在 **系统设置 → 隐私与安全性** 中选择 **仍要打开**。访达扩展在其他 Mac 上的加载情况尚未全面验证。
 
-打开 NewFile 设置，勾选 `md`，再在访达中选择“新建 Markdown 文件”。默认文件名为 `Untitled.md`。启用子菜单后，文件类型会显示在“新建文件”下。
+<details>
+<summary>已经装过 NewFile，或找不到扩展开关？</summary>
 
-在选中的文件或文件夹上点按右键时，如果访达能确定当前目录，新文件会在所选项目旁创建。在搜索结果等位置，请先打开目标文件夹。
+升级时先退出旧版，替换后从「应用程序」打开 NewFile；不要从已挂载的磁盘映像启动。macOS 27 上，可进入 **系统设置 → 通用 → 登录项与扩展 → 按类别**，点击 **文件提供程序** 旁的 ⓘ 查看 NewFile。
 
-在 iCloud 云盘中使用工具栏按钮。打开访达窗口，选择“显示”→“自定义工具栏…”，将 NewFile 图标拖到工具栏。
+</details>
 
-## 自定义文件类型
+## 把常用操作放进右键菜单
 
-在设置中选择“添加类型…”，填写扩展名、菜单名称和默认文件名。留空菜单名称会自动生成标签。留空默认文件名会创建隐藏文件，例如 `.env`。
+| 想做什么 | 怎么设置 |
+| --- | --- |
+| 在当前文件夹写 Markdown | 点菜单栏的文件加号 → **设置…**，勾选 `.md`。在访达里选 **新建 Markdown 文件**，就会得到 `Untitled.md`。 |
+| 让新文件自带内容 | 编辑该类型的初始模板。比如给笔记加上 YAML 文档头，或让 JSON 文件直接以一对花括号开头。 |
+| 让菜单更清爽 | 只勾选常用类型，拖动调整顺序，或统一收进 **新建文件** 子菜单。菜单名称和默认文件名可以分别修改。 |
 
-通过“添加…”或“编辑…”配置模板。保存后，模板内容会写入此类型的新文件。用 ⌘F 查找和替换，按 ⌘S 保存。运行新建的 Shell 脚本时，请使用 `sh script.sh`。
+**在 iCloud 云盘里找不到右键菜单？** 在访达选 **显示 → 自定义工具栏…**，将 NewFile 按钮拖到工具栏。iCloud 云盘及同步到云盘的「桌面」「文稿」中可以用这个按钮新建文件。在「最近使用」或搜索结果里，请先打开要存放文件的文件夹。
 
-新预设的默认菜单名称随界面语言变化。旧版已保存的菜单名称和自定义名称会保留，可以在设置中手动编辑。访达和 NewFile 的语言设置可能不同。
+<details>
+<summary>查看访达操作演示（上游英文界面）</summary>
 
-## 从源码构建此分支
+![在访达创建文本文件，随后在 NewFile 设置中启用 Markdown，再回到访达创建 Markdown 文件。](.github/assets/demo.gif)
 
-此分支基于 [mariusgm/newfile](https://github.com/mariusgm/newfile) 0.2.6（build 9），保留 MIT 许可。使用完整 Xcode 和官方 XcodeGen 2.49.1。构建前在自己的工作副本中设置开发团队和独立的应用标识。将项目配置、两个 entitlements、Shared/SettingsStore.swift 和卸载逻辑中的相关标识同步替换，确保主程序和扩展共用以实际团队 ID 开头的 App Group。使用自己的更新服务前，请关闭上游 Sparkle 更新检查，避免自动替换此分支。
+</details>
 
-```sh
-xcodegen generate
-xcodebuild -project NewFile.xcodeproj -scheme NewFileTests -destination 'platform=macOS' test
-xcodebuild -project NewFile.xcodeproj -scheme NewFile -configuration Release -destination 'platform=macOS' build
-```
+## 更新、卸载与源码
 
-在外置卷上首次创建文件时，macOS 可能要求允许访问可移除宗卷。仅在需要时授权。访达扩展会在挂载或卸载本地卷时更新监控范围。
+- **更新此分支：** 到[本仓库的发布页](https://github.com/KamiyaShizumi/newfile/releases)下载新版 DMG。上游的 Homebrew 软件包属于另一发行版本。
+- **卸载：** 从菜单栏退出 NewFile，在系统设置中关闭它的访达扩展，再把 `/Applications/NewFile.app` 移到废纸篓。
+- **参与开发：** [主程序](App)、[访达扩展](Extension)和[共用的文件类型与设置](Shared)各有独立目录。翻译可查[本地化词条](Localization.md)，自行构建可参考[上游构建与签名说明](setup.md)。
 
-正式安装包使用 /Applications/NewFile.app。解压后运行 `bash install.sh TEAM_ID CERTIFICATE_SHA1`，使用自己的开发团队和 Apple Development 证书。安装前请备份并移走旧版，避免同一标识重复登记。
+[原项目与作者 MariusGM](https://github.com/mariusgm/newfile) · [支持原作者](https://github.com/sponsors/mariusgm) · [MIT 许可证](LICENSE)，© 2026 Wheel Up Labs。
