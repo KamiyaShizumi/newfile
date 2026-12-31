@@ -6,6 +6,8 @@ import SwiftUI
 struct NewFileApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
 
+    @Environment(\.openWindow) private var openWindow
+
     private static let sponsorsURL = URL(string: "https://github.com/sponsors/mariusgm")!
 
     private let updaterController = SPUStandardUpdaterController(
@@ -15,14 +17,14 @@ struct NewFileApp: App {
     )
 
     var body: some Scene {
-        WindowGroup("NewFile") {
+        Window("NewFile", id: "main") {
             ContentView()
         }
         .windowStyle(.hiddenTitleBar)
         .windowResizability(.contentSize)
         .commands {
             // No File → New NewFile Window: it opened a second setup window and
-            // read like "create a new file". The Dock icon reopens the window.
+            // read like "create a new file". The menu bar reopens the window.
             CommandGroup(replacing: .newItem) {}
             CommandGroup(after: .appInfo) {
                 Button("Check for Updates…") {
@@ -47,6 +49,50 @@ struct NewFileApp: App {
                 .keyboardShortcut(",", modifiers: .command)
             }
         }
+        MenuBarExtra {
+            Button("Open NewFile") {
+                NSApp.activate(ignoringOtherApps: true)
+                openWindow(id: "main")
+            }
+            Button("Settings…") {
+                PreferencesWindowController.shared.show()
+            }
+            .keyboardShortcut(",", modifiers: .command)
+            Divider()
+            Button("Quit NewFile") { NSApp.terminate(nil) }
+                .keyboardShortcut("q", modifiers: .command)
+        } label: {
+            Image(nsImage: Self.menuIcon)
+                .accessibilityLabel("NewFile")
+        }
+        .menuBarExtraStyle(.menu)
+    }
+
+    private static var menuIcon: NSImage {
+        let image = NSImage(size: NSSize(width: 18, height: 18), flipped: false) { _ in
+            let path = NSBezierPath()
+            path.lineWidth = 1.5
+            path.lineJoinStyle = .round
+            path.lineCapStyle = .round
+            path.move(to: NSPoint(x: 8, y: 1.5))
+            path.line(to: NSPoint(x: 2.5, y: 1.5))
+            path.line(to: NSPoint(x: 2.5, y: 16.5))
+            path.line(to: NSPoint(x: 10, y: 16.5))
+            path.line(to: NSPoint(x: 14.5, y: 12))
+            path.line(to: NSPoint(x: 14.5, y: 10))
+            path.move(to: NSPoint(x: 10, y: 16.5))
+            path.line(to: NSPoint(x: 10, y: 12))
+            path.line(to: NSPoint(x: 14.5, y: 12))
+            path.move(to: NSPoint(x: 10, y: 5))
+            path.line(to: NSPoint(x: 17, y: 5))
+            path.move(to: NSPoint(x: 13.5, y: 1.5))
+            path.line(to: NSPoint(x: 13.5, y: 8.5))
+            NSColor.black.setStroke()
+            path.stroke()
+            return true
+        }
+        image.isTemplate = true
+        return image
     }
 }
 

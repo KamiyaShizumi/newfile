@@ -15,8 +15,8 @@ packages:
 settings:
   base:
     SWIFT_VERSION: "5.10"
-    MARKETING_VERSION: "0.2.6"
-    CURRENT_PROJECT_VERSION: "9"
+    MARKETING_VERSION: "0.2.7"
+    CURRENT_PROJECT_VERSION: "10"
     DEVELOPMENT_TEAM: Q7VD7MTRL8
     ENABLE_HARDENED_RUNTIME: YES
   configs:
@@ -43,7 +43,7 @@ targets:
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         LSMinimumSystemVersion: $(MACOSX_DEPLOYMENT_TARGET)
         LSApplicationCategoryType: public.app-category.utilities
-        LSUIElement: false
+        LSUIElement: true
         NSHumanReadableCopyright: "Copyright © 2026 mariusgm. MIT licensed."
         SUFeedURL: https://newfile.dev/appcast.xml
         SUPublicEDKey: VNFrAAvp01AWAL4Fiu+UqH9avAFZGy+vEgf9G9Ri3nk= # gitleaks:allow (Sparkle EdDSA public key, safe to commit)

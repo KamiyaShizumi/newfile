@@ -104,3 +104,4 @@
 |PreferencesView|Enabled|启用|主程序||
 |InfoPlist.strings CFBundleDisplayName|NewFile|NewFile|扩展||
 |InfoPlist.strings CFBundleName|NewFile|NewFile|扩展||
+|NewFileApp|Open NewFile|打开 NewFile|主程序||
