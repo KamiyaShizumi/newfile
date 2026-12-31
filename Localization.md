@@ -102,5 +102,5 @@
 |ContentView|Then right-click in any folder → New Text File. The check appears once NewFile creates a file.|在任意文件夹内点按右键，选择“新建文本文件”。创建成功后会显示勾号。|主程序||
 |FileTypeRow|Show in the Finder menu|在访达菜单中显示|主程序||
 |PreferencesView|Enabled|启用|主程序||
-|InfoPlist.strings CFBundleDisplayName|NewFile Extension|NewFile 扩展|扩展||
-|InfoPlist.strings CFBundleName|NewFileExtension|NewFile 扩展|扩展||
+|InfoPlist.strings CFBundleDisplayName|NewFile|NewFile|扩展||
+|InfoPlist.strings CFBundleName|NewFile|NewFile|扩展||

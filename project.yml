@@ -71,8 +71,8 @@ targets:
     info:
       path: Extension/Info.plist
       properties:
-        CFBundleName: NewFileExtension
-        CFBundleDisplayName: NewFile Extension
+        CFBundleName: NewFile
+        CFBundleDisplayName: NewFile
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         NSExtension:

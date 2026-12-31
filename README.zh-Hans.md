@@ -9,7 +9,7 @@ NewFile 为 macOS 访达添加新建文件菜单和工具栏按钮。默认启�
 先打开一次 NewFile，再打开系统设置，选择“通用”→“登录项与扩展”。
 
 - macOS 27 中，在“扩展”下选择“按类别”，点击“文件提供程序”旁的 ⓘ，打开 NewFile。
-- macOS 26 及更早版本中，在“已添加的扩展”下打开 NewFile 扩展。
+- macOS 26 及更早版本中，在“已添加的扩展”下打开 NewFile。
 
 ## 新建文本和 Markdown 文件
 
@@ -40,3 +40,5 @@ xcodebuild -project NewFile.xcodeproj -scheme NewFile -configuration Release -de
 ```
 
 在外置卷上首次创建文件时，macOS 可能要求允许访问可移除宗卷。仅在需要时授权。访达扩展会在挂载或卸载本地卷时更新监控范围。
+
+正式安装包使用 /Applications/NewFile.app。解压后运行 `bash install.sh TEAM_ID CERTIFICATE_SHA1`，使用自己的开发团队和 Apple Development 证书。安装前请备份并移走旧版，避免同一标识重复登记。
