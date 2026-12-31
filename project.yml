@@ -96,3 +96,16 @@ targets:
         GENERATE_INFOPLIST_FILE: YES
         CODE_SIGNING_REQUIRED: NO
         CODE_SIGNING_ALLOWED: NO
+
+schemes:
+  NewFile:
+    build:
+      targets:
+        NewFile: all
+  NewFileTests:
+    build:
+      targets:
+        NewFileTests: [test]
+    test:
+      targets:
+        - NewFileTests

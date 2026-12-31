@@ -87,14 +87,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private func verifyAppGroup() {
         if SettingsStore.appGroupStore() == nil {
             let alert = NSAlert()
-            alert.messageText = "NewFile is misconfigured"
-            alert.informativeText = """
-                NewFile can't reach its shared settings store. \
-                This usually means the app needs to be reinstalled. \
-                Settings won't sync between the app and the Finder extension until this is fixed.
-                """
+            alert.messageText = L10n.text("NewFile is misconfigured")
+            alert.informativeText = L10n.text("NewFile can't reach its shared settings store. This usually means the app needs to be reinstalled. Settings won't sync between the app and the Finder extension until this is fixed.")
             alert.alertStyle = .warning
-            alert.addButton(withTitle: "OK")
+            alert.addButton(withTitle: L10n.text("OK"))
             alert.runModal()
         }
     }

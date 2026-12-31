@@ -93,7 +93,7 @@ struct PreferencesView: View {
                 VStack(spacing: 0) {
                     ForEach($vm.fileTypes) { $entry in
                         if !entry.isBuiltIn && isFirstCustom(entry, in: vm.fileTypes) {
-                            sectionHeader("Custom Types")
+                            sectionHeader(L10n.text("Custom Types"))
                         }
                         FileTypeRow(
                             entry: $entry,

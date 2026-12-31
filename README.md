@@ -17,6 +17,12 @@ By [mariusgm](https://github.com/mariusgm) · [newfile.dev](https://newfile.dev)
   <img src=".github/assets/demo.gif" alt="NewFile demo — right-click in Finder to create a new text file, turn on Markdown in NewFile Settings, then create a Markdown file">
 </p>
 
+## Simplified Chinese fork
+
+[简体中文使用指南](README.zh-Hans.md) | [Fork releases](https://github.com/KamiyaShizumi/newfile/releases)
+
+This fork adds Simplified Chinese to the app and Finder extension and monitors mounted local volumes for Finder context menus. The upstream installation and update instructions below refer to MariusGM’s original NewFile. For this fork, build from source using the instructions in the Chinese guide.
+
 ## Install
 
 NewFile is not on the Mac App Store. Install it with Homebrew or the DMG below.

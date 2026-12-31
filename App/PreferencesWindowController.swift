@@ -30,7 +30,7 @@ final class PreferencesWindowController: NSObject, NSWindowDelegate {
             self?.window?.performClose(nil)
         })
         let win = NSWindow(contentViewController: NSHostingController(rootView: view))
-        win.title = "NewFile Settings"
+        win.title = L10n.text("NewFile Settings")
         win.styleMask = [.titled, .closable, .miniaturizable, .resizable]
         win.setContentSize(NSSize(width: 660, height: 560))
         win.isReleasedWhenClosed = false
